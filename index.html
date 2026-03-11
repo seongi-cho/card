@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사업단장 조선기 디지털 명함</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #0f172a;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            max-height: 850px;
+            background: #ffffff;
+            position: relative;
+            box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        /* 프리미엄 배경 스타일 */
+        .bg-premium-dark {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.98)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slider {
+            display: flex;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .indicator-bar {
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 50;
+        }
+
+        .dot {
+            width: 30px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            transition: all 0.4s;
+        }
+
+        .dot.active {
+            background: #fbbf24;
+            width: 45px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            box-shadow: 0 10px 20px -5px rgba(217, 119, 6, 0.4);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .expertise-card {
+            background: #ffffff;
+            border-left: 4px solid #fbbf24;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <!-- Indicators -->
+    <div class="indicator-bar" id="indicator">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <!-- Slider Content -->
+    <div class="slider" id="slider">
+        
+        <!-- Slide 1: Profile -->
+        <div class="slide bg-premium-dark text-white">
+            <div class="h-[58%] relative overflow-hidden">
+                <!-- 프로필 이미지 (제공해주신 이미지 경로를 사용하거나 기본 이미지 사용) -->
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=800" 
+                     alt="조선기 사업단장" 
+                     class="w-full h-full object-cover object-top opacity-90"
+                     onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800'">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent"></div>
+            </div>
+            
+            <div class="p-8 flex-grow flex flex-col justify-center animate-up">
+                <div class="flex items-center space-x-2 mb-2">
+                    <div class="h-[1px] w-6 bg-amber-400"></div>
+                    <p class="text-amber-400 font-bold tracking-widest text-[10px] uppercase">Financial Partner</p>
+                </div>
+                <h1 class="text-3xl font-bold mb-4 leading-tight">인생의 카운셀러,<br><span class="text-amber-400">당신의 금융파트너</span></h1>
+                <div class="mt-2">
+                    <p class="text-2xl font-light text-slate-200">사업단장 <span class="font-bold text-white">조 선 기</span></p>
+                    <p class="text-slate-400 mt-1 text-lg">010-9552-9539</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Credentials -->
+        <div class="slide bg-slate-50 text-slate-800 p-8">
+            <div class="mt-12 flex-grow overflow-y-auto">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-slate-900">Professionalism</h2>
+                    <p class="text-amber-600 font-medium text-sm mt-1 uppercase tracking-tighter">전문 자격 및 보유 역량</p>
+                    <div class="h-1 w-10 bg-amber-400 mt-3"></div>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="expertise-card p-4 rounded-r-xl">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-700">투자 권유 자격</span>
+                            <i class="fa-solid fa-chart-line text-amber-500 text-sm"></i>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">펀드/증권투자권유대행인</p>
+                    </div>
+                    <div class="expertise-card p-4 rounded-r-xl">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-700">은퇴/노후 설계</span>
+                            <i class="fa-solid fa-umbrella text-amber-500 text-sm"></i>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">퇴직연금모집인 자격 보유</p>
+                    </div>
+                    <div class="expertise-card p-4 rounded-r-xl">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-700">종합 금융 컨설팅</span>
+                            <i class="fa-solid fa-shield-halved text-amber-500 text-sm"></i>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">변액/손해/생명보험 판매인</p>
+                    </div>
+                    <div class="expertise-card p-4 rounded-r-xl">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-700">대출 상담 서비스</span>
+                            <i class="fa-solid fa-hand-holding-dollar text-amber-500 text-sm"></i>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">정식 대출상담사 자격</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Philosophy -->
+        <div class="slide bg-slate-900 text-white p-10 flex flex-col justify-center text-center">
+            <div class="animate-up">
+                <i class="fa-solid fa-quote-left text-amber-400/20 text-7xl absolute top-20 left-10"></i>
+                <h3 class="text-2xl font-bold mb-8 leading-relaxed relative z-10">
+                    가장 어려운 순간,<br>
+                    <span class="text-amber-400">가장 든든한 동반자</span>가<br>
+                    되어드리겠습니다.
+                </h3>
+                <p class="text-slate-400 leading-loose font-light">
+                    단순한 자산 관리를 넘어,<br>
+                    고객님의 삶에 가치를 더하는<br>
+                    진정성 있는 파트너십을 약속합니다.
+                </p>
+                <div class="mt-12 flex flex-col items-center">
+                    <div class="w-10 h-[1px] bg-amber-400 mb-4"></div>
+                    <p class="text-amber-400 text-xs font-bold tracking-widest uppercase">Division Manager</p>
+                    <p class="text-white mt-1">사업단장 조선기 드림</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Detailed Contact -->
+        <div class="slide bg-premium-dark text-white flex flex-col justify-between">
+            <div class="p-8 pt-24 overflow-y-auto">
+                <h2 class="text-3xl font-bold mb-2">Connect</h2>
+                <p class="text-amber-400 text-xs font-medium mb-10 tracking-widest uppercase">Contact Information</p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-10 h-10 glass-panel rounded-lg flex items-center justify-center text-amber-400 flex-shrink-0">
+                            <i class="fa-solid fa-phone text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="text-[9px] text-slate-500 uppercase tracking-widest mb-1">Mobile</p>
+                            <p class="text-lg font-medium">010-9552-9539</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-10 h-10 glass-panel rounded-lg flex items-center justify-center text-amber-400 flex-shrink-0">
+                            <i class="fa-solid fa-envelope text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="text-[9px] text-slate-500 uppercase tracking-widest mb-1">Email</p>
+                            <p class="text-base font-medium">seongi.cho@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-10 h-10 glass-panel rounded-lg flex items-center justify-center text-amber-400 flex-shrink-0">
+                            <i class="fa-solid fa-location-dot text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="text-[9px] text-slate-500 uppercase tracking-widest mb-1">Office Address</p>
+                            <p class="text-sm font-light leading-snug text-slate-300">
+                                대전광역시 서구 대덕대로241번길 20<br>청남빌딩 4층
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 pb-12 space-y-3">
+                <a href="tel:01095529539" class="btn-gold block w-full py-4 rounded-xl text-center font-bold text-lg text-white transition-all active:scale-95">
+                    <i class="fa-solid fa-phone-volume mr-2"></i> 즉시 전화 상담하기
+                </a>
+                <button onclick="copyToClipboard('01095529539')" class="block w-full py-3 glass-panel rounded-xl text-center font-medium text-slate-300 text-sm transition-all active:bg-white/10">
+                    연락처 복사하기
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Control -->
+    <div class="absolute inset-y-0 left-0 w-12 z-40 cursor-pointer" onclick="prevSlide()"></div>
+    <div class="absolute inset-y-0 right-0 w-12 z-40 cursor-pointer" onclick="nextSlide()"></div>
+    
+    <div class="absolute bottom-4 left-0 right-0 text-center text-[9px] text-white/20 tracking-[0.3em] pointer-events-none uppercase">
+        Swipe to navigate <i class="fa-solid fa-chevron-right ml-1"></i>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slider = document.getElementById('slider');
+    const dots = document.querySelectorAll('.dot');
+    const totalSlides = 4;
+
+    function updateSlider() {
+        slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentSlide);
+        });
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateSlider();
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        updateSlider();
+    }
+
+    // Touch Interaction
+    let startX = 0;
+    const container = document.querySelector('.phone-container');
+    
+    container.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+    container.addEventListener('touchend', e => {
+        const endX = e.changedTouches[0].clientX;
+        if (startX - endX > 50) nextSlide();
+        else if (endX - startX > 50) prevSlide();
+    });
+
+    function copyToClipboard(text) {
+        const el = document.createElement('textarea');
+        el.value = text;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "번호가 복사되었습니다";
+        setTimeout(() => { btn.innerText = originalText; }, 2000);
+    }
+</script>
+
+</body>
+</html>
